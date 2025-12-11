@@ -1,0 +1,22 @@
+{% comment %}
+  Snippet: product-offer-badge
+  Muestra oferta (ahorro en dinero y %) y estado de disponibilidad.
+{% endcomment %}
+
+{% if product.compare_at_price and product.compare_at_price > product.price %}
+  {% assign ahorro = product.compare_at_price | minus: product.price %}
+  {% assign porcentaje_raw = ahorro | times: 100 %}
+  {% assign porcentaje = porcentaje_raw | divided_by: product.compare_at_price %}
+  {% assign porcentaje = porcentaje | round %}
+
+   <p>
+    💸 En oferta: ahorra {{ ahorro | money }} ({{ porcentaje }}%) frente al precio normal. (editado desde local)
+  </p>
+
+{% endif %}
+
+{% if product.available %}
+  <p>🚚 Disponible para envío inmediato.</p>
+{% else %}
+  <p>⏳ Producto agotado, vuelve pronto.</p>
+{% endif %}

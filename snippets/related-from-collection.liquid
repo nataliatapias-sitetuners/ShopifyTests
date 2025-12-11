@@ -1,0 +1,18 @@
+{% comment %}
+  Snippet: related-from-collection
+  Muestra productos relacionados de la primera colección del producto,
+  sin repetir el producto actual.
+{% endcomment %}
+
+{% assign current_product = product %}
+{% assign primera_coleccion = product.collections | first %}
+
+{% if primera_coleccion %}
+  <h3>Más de {{ primera_coleccion.title }}</h3>
+
+  {% for related_product in primera_coleccion.products limit: 3 %}
+    {% if related_product.id != current_product.id %}
+      <p>{{ related_product.title }} – {{ related_product.price | money }}</p>
+    {% endif %}
+  {% endfor %}
+{% endif %}

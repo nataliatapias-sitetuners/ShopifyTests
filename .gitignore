@@ -1,0 +1,6 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Entorno local de Shopify (si aparece)
+.shopify/
